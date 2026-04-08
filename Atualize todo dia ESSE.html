@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandra - Master Dashboard Full Stack & Dados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .chart-container { position: relative; width: 100%; height: 300px; }
+        .timeline-line { position: absolute; left: 1.25rem; top: 0; bottom: 0; width: 4px; background: linear-gradient(to bottom, #06b6d4, #ec4899); }
+    </style>
+</head>
+<body class="antialiased pb-20">
+
+    <header class="bg-slate-900 border-b border-slate-700 sticky top-0 z-50 shadow-lg p-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-pink-500 to-purple-500">
+                    🚀 Dashboard de Evolução - Sandra
+                </h1>
+                <nav class="flex gap-4 mt-4">
+                    <button id="btn-dashboard" onclick="mostrarAba('dashboard')" class="px-4 py-2 rounded bg-cyan-600 font-bold transition-all">📊 Dashboard</button>
+                    <button id="btn-diario" onclick="mostrarAba('diario')" class="px-4 py-2 rounded bg-slate-700 font-bold transition-all">📖 Diário de Bordo</button>
+                </nav>
+            </div>
+            <div class="text-center px-4 py-2 bg-slate-800 rounded-lg border border-slate-700">
+                <span class="block text-xs text-slate-500 uppercase">Status do PC</span>
+                <span class="text-sm font-bold text-cyan-400">Lenovo i5-13420H</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-10">
+        
+        <div id="dashboard" class="space-y-8">
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-xl border-l-4 border-pink-500">
+                    <h3 class="text-slate-400 text-xs uppercase font-bold mb-2">Web Moderno JS</h3>
+                    <div class="flex justify-between mb-1"><span class="text-sm">89h total</span><span class="text-sm">2%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-pink-500 h-2 rounded-full" style="width: 2%"></div></div>
+                </div>
+                <div class="glass-card p-6 rounded-xl border-l-4 border-cyan-500">
+                    <h3 class="text-slate-400 text-xs uppercase font-bold mb-2">SQL Avançado</h3>
+                    <div class="flex justify-between mb-1"><span class="text-sm">12h total</span><span class="text-sm">5%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-cyan-500 h-2 rounded-full" style="width: 5%"></div></div>
+                </div>
+                <div class="glass-card p-6 rounded-xl border-l-4 border-green-500">
+                    <h3 class="text-slate-400 text-xs uppercase font-bold mb-2">Python Data Science</h3>
+                    <div class="flex justify-between mb-1"><span class="text-sm">Iniciando</span><span class="text-sm">0%</span></div>
+                    <div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width: 0%"></div></div>
+                </div>
+            </section>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <section class="glass-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-xl font-bold text-cyan-400 mb-4">⏱️ Distribuição de Tempo</h2>
+                    <div class="chart-container"><canvas id="timeChart"></canvas></div>
+                </section>
+                <section class="glass-card rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-xl font-bold text-yellow-400 mb-4">🎯 Progresso vs Meta</h2>
+                    <div class="chart-container"><canvas id="skillsChart"></canvas></div>
+                </section>
+            </div>
+
+            <section class="glass-card rounded-2xl p-6 shadow-2xl">
+                <h2 class="text-xl font-bold text-green-400 mb-6">📝 Log de Evolução Recente</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="text-slate-500 text-sm border-b border-slate-700">
+                            <tr><th class="pb-3">Data</th><th class="pb-3">Curso</th><th class="pb-3">O que aprendi?</th><th class="pb-3">Status</th></tr>
+                        </thead>
+                        <tbody class="text-sm text-slate-300">
+                            <tr class="border-b border-slate-800"><td class="py-4 text-cyan-400">07/04/2026</td><td>SQL Avançado</td><td>Conceitos de SCHEMAS e Chaves.</td><td><span class="text-green-400">✔ Concluído</span></td></tr>
+                            <tr class="border-b border-slate-800"><td class="py-4 text-cyan-400">07/04/2026</td><td>Web Moderno</td><td>HTML5 e estrutura semântica.</td><td><span class="text-green-400">✔ Concluído</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="diario" style="display: none;" class="space-y-6">
+            <h2 class="text-2xl font-bold text-purple-400 mb-6">📖 Diário de Aprendizado</h2>
+            
+            <article class="glass-card p-6 rounded-xl border-t-2 border-cyan-500">
+                <h4 class="text-cyan-400 font-bold mb-4">07/04/2026 - O Início e a "Prova de Fogo"</h4>
+                <div class="text-slate-300 leading-relaxed space-y-4">
+                    <p>Estava perdida e não sabia por onde começar, pulava de plataforma em plataforma. Comecei a ler livros como <strong>SQL para Leigos</strong> e fui entendendo a lógica de forma reversa.</p>
+                    <p>Abusei do Gemini e ele me tirou da estagnação, indicando o curso do Andre Iacono. Já venci a prova de fogo: instalei o SQL Server em 15 minutos corrigindo erros de lógica!</p>
+                </div>
+            </article>
+
+            <article class="glass-card p-6 rounded-xl border-t-2 border-pink-500">
+                <h4 class="text-pink-400 font-bold mb-4">07/04/2026 - O que entendi sobre SQL</h4>
+                <div class="text-slate-300 leading-relaxed space-y-4">
+                    <p>SQL não é um banco de dados, é <strong>A FERRAMENTA (SGBD)</strong>. É uma linguagem para bancos relacionais onde os dados se conectam através de tabelas.</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Primary Key:</strong> O ID único de cada tabela.</li>
+                        <li><strong>Foreign Key:</strong> A chave estrangeira que conecta uma tabela a outra.</li>
+                        <li><strong>Schemas:</strong> Formas de organizar as tabelas que se relacionam.</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+<article class="glass-card p-6 rounded-xl border-t-2 border-yellow-500 mb-6">
+    <h4 class="text-yellow-400 font-bold mb-4">08/04/2026 - Vencendo a Prova de Fogo e a Lógica dos Comandos</h4>
+    
+    <div class="text-slate-300 leading-relaxed space-y-4">
+        <section>
+            <h5 class="text-cyan-400 font-semibold italic underline">Desabafo: Curva de Aprendizado 📈</h5>
+            <p>
+                Hoje a sensação foi de vitória! Instalar o MySQL Server e o Workbench sem erros, depois de uma confusão anterior, foi como vencer um "chefão" de videogame. 
+                Voltar duas casas para organizar a base foi a melhor decisão. A confiança subiu 57% ao perceber que traduzir o código para o português claro facilita tudo.
+            </p>
+        </section>
+
+        <section>
+            <h5 class="text-pink-400 font-semibold italic underline">Aprendizado do Dia 🛠️</h5>
+            <p>Explorei o PopSQL e entendi que o SQL é a ferramenta de manipulação (Leitura, Organização, Segurança). Fixei os comandos básicos:</p>
+            <ul class="list-disc pl-6 grid grid-cols-2 gap-2 text-sm">
+                <li><code class="text-yellow-200">SELECT *</code>: "Selecione tudo de..."</li>
+                <li><code class="text-yellow-200">WHERE <></code>: "Onde o valor seja diferente de..."</li>
+                <li><code class="text-yellow-200">ORDER BY</code>: "Organize por..."</li>
+            </ul>
+        </section>
+</div>
+</article>
+
+    </main>
+
+    <script>
+        // LÓGICA PARA ALTERNAR ABAS
+        function mostrarAba(id) {
+            document.getElementById('dashboard').style.display = 'none';
+            document.getElementById('diario').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+
+            const btnDash = document.getElementById('btn-dashboard');
+            const btnDiario = document.getElementById('btn-diario');
+
+            if(id === 'dashboard') {
+                btnDash.classList.replace('bg-slate-700', 'bg-cyan-600');
+                btnDiario.classList.replace('bg-cyan-600', 'bg-slate-700');
+            } else {
+                btnDiario.classList.replace('bg-slate-700', 'bg-cyan-600');
+                btnDash.classList.replace('bg-cyan-600', 'bg-slate-700');
+            }
+        }
+
+        // CONFIGURAÇÃO DOS GRÁFICOS
+        window.onload = function() {
+            const ctx1 = document.getElementById('timeChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: ['SQL', 'Web', 'GitHub', 'Pausas'],
+                    datasets: [{
+                        data: [2.25, 2.25, 0.5, 2],
+                        backgroundColor: ['#06b6d4', '#ec4899', '#eab308', '#334155'],
+                        borderColor: '#0f172a', borderWidth: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            const ctx2 = document.getElementById('skillsChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'radar',
+                data: {
+                    labels: ['JS', 'SQL', 'Frontend', 'GitHub', 'Python'],
+                    datasets: [{
+                        label: 'Atual',
+                        data: [10, 8, 5, 5, 0],
+                        borderColor: '#a855f7', backgroundColor: 'rgba(168, 85, 247, 0.2)'
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        };
+    </script>
+</body>
+</html>
